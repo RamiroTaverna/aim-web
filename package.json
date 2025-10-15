@@ -1,0 +1,16 @@
+{
+"name": "io-aim-trainer",
+"version": "1.0.0",
+"description": "Aim trainer simple: HTML/CSS frontend + Node.js backend con leaderboard",
+"main": "server.js",
+"type": "module",
+"scripts": {
+"dev": "node server.js",
+"start": "NODE_ENV=production node server.js"
+},
+"author": "",
+"license": "MIT",
+"dependencies": {
+"express": "^4.19.2"
+}
+}

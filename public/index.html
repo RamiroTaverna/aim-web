@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aim Trainer</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Aim Trainer</h1>
+<div class="hud">
+    <button id="startBtn">Iniciar (30s)</button>
+<div><strong>Puntaje:</strong> <span id="score">0</span></div>
+<div><strong>Precisión:</strong> <span id="accuracy">100%</span></div>
+<div><strong>Tiempo:</strong> <span id="time">30.0</span>s</div>
+</div>
+</header>
+
+
+<main>
+<canvas id="game"></canvas>
+<div id="overlay" class="overlay hidden">
+<div class="card">
+<h2>¡Fin de la ronda!</h2>
+<p>Puntaje: <span id="finalScore">0</span></p>
+<p>Precisión: <span id="finalAcc">0%</span></p>
+<label>
+Tu nombre:
+<input id="nameInput" maxlength="20" placeholder="Player" />
+</label>
+<div class="actions">
+<button id="saveBtn">Guardar score</button>
+<button id="retryBtn">Jugar de nuevo</button>
+</div>
+<h3>Leaderboard (Top 10)</h3>
+<ol id="leaderboard"></ol>
+</div>
+</div>
+</main>
+
+</div>
+
+
+<script src="main.js"></script>
+</body>
+</html>
