@@ -15,6 +15,7 @@ const leaderboardEl = document.getElementById('leaderboard');
 
 let W = 0, H = 0;
 let running = false;
+let countingDown = false;
 let startTime = 0;
 let roundSeconds = 30;
 let score = 0;
@@ -89,6 +90,19 @@ function updateTarget() {
   if (target.y <= margin || target.y >= canvas.clientHeight - margin) target.vy *= -1;
 }
 
+function drawCountdown(text) {
+  ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  ctx.save();
+  ctx.font = 'bold 120px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#31c3ff';
+  ctx.shadowColor = 'rgba(49,195,255,.6)';
+  ctx.shadowBlur = 20;
+  ctx.fillText(text, canvas.clientWidth / 2, canvas.clientHeight / 2);
+  ctx.restore();
+}
+
 function update() {
   ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
   if (!running) return;
@@ -112,7 +126,7 @@ function update() {
 }
 
 canvas.addEventListener('mousedown', (e) => {
-  if (!running) return;
+  if (!running || countingDown) return;
   const rect = canvas.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
@@ -126,14 +140,24 @@ canvas.addEventListener('mousedown', (e) => {
   }
 });
 
-function startRound() {
-  running = true;
+async function startRound() {
+  countingDown = true;
   score = 0;
   clicks = 0;
   hits = 0;
+  startBtn.classList.add('active');
+  
+  // Countdown: 3, 2, 1, ¡Ya!
+  const countdownSequence = ['3', '2', '1', '¡Ya!'];
+  for (const text of countdownSequence) {
+    drawCountdown(text);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  
+  countingDown = false;
+  running = true;
   startTime = performance.now();
   spawnTarget();
-  startBtn.classList.add('active');
   update();
 }
 
